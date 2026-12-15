@@ -1,0 +1,85 @@
+name: Build My Gym APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Extract app source
+        run: |
+          base64 -d > project.zip <<'SOURCE'
+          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
+          342ijhR4uExv/IvOjtJ6RC2YyBqYuXGlgD9rPMK4AURA73vNqVCz5FXFRdEMQhjLETMGfki2N/Gg
+          bVsvA0fzgc1gml+xegoOrij4RQAeYzG4YU7Bb4gOgecFGhTxfdv3fJWGruAO9bQaV32/bi0F4zoT
+          bAuY/7eZ+QDUphLjp4LuXg8i5i02nAxTfoGQcXLiBbQdcd7AQd0SPR6oXTww2ErAolB1isO3TN9m
+          8Cwgf/znfySInqBdd0n/Leve3ECT6uOSb4wenL7zyvShpgN8DnO2vHS2g3ELx0bXbFpTdEe9QUe1
+          844JXZph19Lf//sE1WmX6h9PED3rEt3NnDMeTd85j9/M8FtuBdtvwL3sN62bHC5+UL7dN7OUIWto
+          p8F5r7oPJf6VUDjs1YXR/Eh/PPoTUEsBAhQDFAAAAAgAk06PXT6AaCCmAAAACgEAAA8AAAAAAAAA
+          AAAAAIABAAAAAHNldHRpbmdzLmdyYWRsZVBLAQIUAxQAAAAIAJNOj13WXFayQwAAAEUAAAAMAAAA
+          AAAAAAAAAACAAdMAAABidWlsZC5ncmFkbGVQSwECFAMUAAAACACTTo9dd3hrg5EAAADSAAAAEAAA
+          AAAAAAAAAAAAgAFAAQAAYXBwL2J1aWxkLmdyYWRsZVBLAQIUAxQAAAAIAJNOj11FIDiw5QAAAK8B
+          AAAgAAAAAAAAAAAAAACAAf8BAABhcHAvc3JjL21haW4vQW5kcm9pZE1hbmlmZXN0LnhtbFBLAQIU
+          AxQAAAAIAJNOj12nsOgnFwcAAK8RAAA1AAAAAAAAAAAAAACAASIDAABhcHAvc3JjL21haW4vamF2
+          YS9jb20vbXlneW0vd29ya291dC9NYWluQWN0aXZpdHkuamF2YVBLBQYAAAAABQAFAGYBAACMCgAA
+          AAA=
+          SOURCE
+          unzip project.zip
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: gradle assembleDebug
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk MyGym.apk
+          gh release create "build-${{ github.run_id }}-${{ github.run_attempt }}" MyGym.apk --title 'My Gym APK' --notes 'Download MyGym.apk to install on Android.'
